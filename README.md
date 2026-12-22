@@ -2,6 +2,7 @@
 
 **STructured Region Annotations single Pass**
 
+[Paper](https://arxiv.org/abs/2612.35003) ·
 [Project page](https://klarajanouskova.github.io/STRAP/) ·
 [Dataset on Hugging Face](https://huggingface.co/datasets/vrg-prague/STRAP)
 
@@ -27,13 +28,15 @@ Each directory has its own README and requirements.
 
 If you use STRAP, please cite the paper:
 
-<!-- TODO: replace with the real citation once the arXiv paper is public -->
 ```bibtex
 @article{janouskova2026searvlm,
-  author  = {Janouskova, Klara and Moravcikova, Zuzana and Kisel, Nikita and Matas, Jiri},
-  journal = {arXiv preprint},
-  title   = {{SEAR-VLM}: Semantic Embedding for Any Region Learned with Structured {MLLM} Annotations},
-  year    = {2026}
+  title         = {{SEAR-VLM}: Semantic Embedding for Any Region Learned with Structured {MLLM} Annotations},
+  author        = {Janouskova, Klara and Moravcikova, Zuzana and Kisel, Nikita and Matas, Jiri},
+  journal       = {arXiv preprint arXiv:2612.35003},
+  eprint        = {2612.35003},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  year          = {2026}
 }
 ```
 
