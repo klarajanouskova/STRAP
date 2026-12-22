@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>STRAP — Structured Region Annotations Single Pass Dataset</title>
+  <meta name="description" content="STRAP: 2M web images annotated in a single structured pass of a frozen open MLLM — region-level bounding boxes, hierarchy labels, and captions, plus image-level scene context, in one machine-readable record per image." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/png" href="assets/images/vrg_favicon.png" />
+  <link rel="stylesheet" href="src/styles.css?v=9" />
+  <script src="src/main.js?v=9"></script>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<nav class="site-nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-brand" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">STRAP</a>
+    <div class="nav-links">
+      <div class="nav-sections">
+        <a href="#abstract" class="nav-link">About</a>
+        <a href="#pipeline" class="nav-link">Pipeline</a>
+        <a href="#schema"   class="nav-link">Schema</a>
+        <a href="#examples" class="nav-link">Examples</a>
+        <a href="#data"     class="nav-link">Data</a>
+        <a href="#citation" class="nav-link">Cite</a>
+      </div>
+      <!-- TODO: enable once the arXiv link exists -->
+      <a class="btn btn-primary btn-sm" href="#" style="pointer-events:none;opacity:0.5;" aria-disabled="true">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Paper
+      </a>
+      <a class="btn btn-explore btn-sm" href="examples.html" target="_blank">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Gallery
+      </a>
+      <a class="btn btn-hf btn-sm" href="https://huggingface.co/datasets/vrg-prague/STRAP" target="_blank" rel="noopener">
+        <img src="assets/images/hf_logo.svg" alt="" width="15" height="14">
+        Dataset
+      </a>
+      <a class="btn btn-dark btn-sm" href="https://github.com/klarajanouskova/STRAP" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.724-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        Code
+      </a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== ABOVE FOLD ===================== -->
+<div class="above-fold">
+
+<header class="hero">
+  <div class="container">
+    <span class="venue-badge">AAAI 2027</span>
+    <h1 class="paper-title">
+      <span class="strap-gradient" style="font-size:1.25em;">STRAP</span><br>STructured Region Annotations single Pass dataset
+    </h1>
+    <div class="authors">
+      <span class="author">Klara Janouskova<sup>*</sup> <a href="mailto:klara.janou@gmail.com" title="Point of contact: klara.janou@gmail.com" style="font-size:0.75em;vertical-align:super;text-decoration:none;">✉</a></span>
+      <span class="author">Zuzana Moravcikova<sup>*</sup></span>
+      <span class="author">Nikita Kisel</span>
+      <span class="author">Jiri Matas</span>
+    </div>
+    <div class="affiliations"><img class="affil-logo" src="assets/images/vrg_favicon.png" alt="VRG logo"> Visual Recognition Group, Czech Technical University in Prague &nbsp;·&nbsp; <sup>*</sup> Equal contribution</div>
+    <div class="links">
+      <!-- TODO: enable once the arXiv link exists -->
+      <a class="btn btn-primary" href="#" style="pointer-events:none;opacity:0.5;" aria-disabled="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Paper
+      </a>
+      <a class="btn btn-explore" href="examples.html" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Annotation Gallery
+      </a>
+      <a class="btn btn-hf" href="https://huggingface.co/datasets/vrg-prague/STRAP" target="_blank" rel="noopener">
+        <img src="assets/images/hf_logo.svg" alt="" width="17" height="16">
+        Dataset
+      </a>
+      <a class="btn btn-dark" href="https://github.com/klarajanouskova/STRAP" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577v-2.234c-3.338.724-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        Code
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="teaser">
+  <div class="container">
+    <p class="teaser-hook-title">Region annotations for 2M web images, from one structured MLLM pass</p>
+    <p class="teaser-hook-sub">2M images from DataComp-1B and CC3M, datasets commonly used for contrastive VLM training/finetuning. Annotated by an MLLM in one schema-constrained pass. We release the precomputed image annotations, as well as the data annotation pipeline, allowing others to scale up the dataset, bring it to another domain, or adapt the prompt to their needs.</p>
+    <p class="teaser-hook-diff"><strong>What's different:</strong> region annotations are normally produced by chaining multiple models. Whichever direction the chain runs, the stages have to be glued together with hyperparameters — thresholds, matching rules — and descriptions can end up bound to the wrong region.</p>
+    <div class="diff-strip">
+      <div class="diff-card diff-bad">
+        <span class="diff-head"><span class="diff-mark">✕</span> Top-down: caption, then ground</span>
+        <ul>
+          <li>Detail is capped by what fits in natural prose — a caption also carrying attributes, hierarchy and relations would be unreadable</li>
+          <li>Noun phrases have to be parsed out and matched to regions, so errors compound down the chain</li>
+        </ul>
+      </div>
+      <div class="diff-card diff-bad">
+        <span class="diff-head"><span class="diff-mark">✕</span> Bottom-up: detect, then describe</span>
+        <ul>
+          <li>Bounded by whatever the detector predicts — class-agnostic proposals widen it, but anything not proposed is still never annotated</li>
+          <li>Regions are described independently, so nothing ties objects to each other or to the scene</li>
+        </ul>
+      </div>
+      <div class="diff-card diff-good">
+        <span class="diff-head"><span class="diff-mark">✓</span> STRAP: one pass</span>
+        <ul>
+          <li>One frozen MLLM writes every field at once, constrained to a JSON schema — nothing to stitch, no thresholds to tune</li>
+          <li>Open vocabulary; shared object ids keep every field bound to its own region, with relations and scene context alongside</li>
+        </ul>
+      </div>
+    </div>
+    <div class="includes-strip teaser-offer">
+      <span class="includes-chip">Objects &amp; boxes</span>
+      <span class="includes-chip">3-level hierarchy labels</span>
+      <span class="includes-chip">Region captions</span>
+      <span class="includes-chip">Object interactions</span>
+      <span class="includes-chip">Scene context</span>
+      <span class="includes-chip">1 JSON record per image</span>
+    </div>
+  </div>
+  <a class="teaser-fig teaser-fig-light" href="assets/images/annot_pipeline.png" target="_blank" title="Open full-size figure">
+    <img src="assets/images/annot_pipeline.png" alt="STRAP annotation pipeline: a frozen MLLM receives an image, a fixed prompt and a JSON schema, and emits one structured record per image — image-level fields plus one detailed card per object, bound by shared object ids.">
+  </a>
+  <a class="teaser-fig teaser-fig-dark" href="assets/images/annot_pipeline_dark.png" target="_blank" title="Open full-size figure">
+    <img src="assets/images/annot_pipeline_dark.png" alt="STRAP annotation pipeline: a frozen MLLM receives an image, a fixed prompt and a JSON schema, and emits one structured record per image — image-level fields plus one detailed card per object, bound by shared object ids.">
+  </a>
+  <button class="scroll-arrow" onclick="document.getElementById('abstract').scrollIntoView({behavior:'smooth'})" aria-label="Scroll to content">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+  </button>
+</div>
+
+</div><!-- /.above-fold -->
+
+
+<!-- ===================== ABSTRACT ===================== -->
+<section id="abstract">
+  <div class="container">
+    <span class="section-label">Abstract</span>
+    <h2>Overview</h2>
+    <p class="abstract-text">
+      STRAP is a dataset of region–text annotations produced by a <em>single structured pass</em> of a frozen multimodal LLM. The model gets three inputs per image: the image, a fixed text prompt, and a fixed JSON schema for the output. It returns one machine-readable record that localizes and describes each object, their interactions, and the image as a whole. Decoding is constrained to the schema, so every record parses without post-editing.
+    </p>
+    <p class="abstract-text">
+      STRAP covers 2M web images: 1M from CC3M and 1M from DataComp-1B, two datasets commonly used to train contrastive VLMs. Only their images are used, never their captions. The MLLM model is the openly available <a href="https://huggingface.co/Intel/Qwen3.6-35B-A3B-int4-mixed-AutoRound" target="_blank" rel="noopener">Qwen3.6-35B-A3B</a>, so the run is exactly reproducible. The cost is one MLLM pass per image — the pipeline scales to far larger corpora. The prompt and schema are released with the dataset.
+    </p>
+    <div class="stat-cards">
+      <div class="stat-card">
+        <span class="stat-number">2M</span>
+        <span class="stat-label">annotated web images <span class="stat-aside">1M CC3M + 1M DataComp&#8209;1B</span></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">1</span>
+        <span class="stat-label">structured pass of a frozen MLLM per image</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">40&nbsp;GB</span>
+        <span class="stat-label">one GPU runs the MLLM model <span class="stat-aside">open Qwen3.6-35B-A3B — exactly reproducible</span></span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-number">10.4M</span>
+        <span class="stat-label">annotated objects <span class="stat-aside">6.2M CC3M + 4.1M DataComp&#8209;1B</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PIPELINE ===================== -->
+<section id="pipeline">
+  <div class="container">
+    <span class="section-label">Annotation Pipeline</span>
+    <h2>One Structured Pass</h2>
+    <p>Any MLLM that can follow an output schema can generate STRAP records. The model is frozen: no fine-tuning, no iterative prompting, no post-processing. Commercial APIs and local inference frameworks alike support schema-constrained decoding, so the pipeline is a single pass end-to-end.</p>
+
+    <div class="pull-quote">Common practice packs every instruction into the free-form prompt, gets free-form text back, and parses it heuristically. The output schema is the overlooked half of the interface: constrained decoding guarantees the structure, so the prompt only says <em>what</em> to annotate — never how to format it.</div>
+
+    <h3 style="margin-top:2.75rem;">Prior Approaches vs. STRAP</h3>
+    <p>Standard large-scale region-annotation pipelines chain multiple models into a cascade, either top-down or bottom-up. Both directions share two costs before their individual limits even come up: the stages have to be glued together with hyperparameters — score thresholds, NMS settings, matching rules — and every hand-off is a chance to bind a description to the wrong region.</p>
+    <div class="contribution-grid" style="margin-top:1.5rem;">
+      <div class="contribution-card">
+        <span class="contribution-number">① <span class="card-mood">:(</span></span>
+        <p class="contribution-title">Top-down: captions → grounding</p>
+        <p>Caption the image, then ground the noun phrases with a separate detector.</p>
+        <ul class="card-points">
+          <li>multiple models, compounding failure modes</li>
+          <li>caption parsing required, then each phrase has to be matched to a region</li>
+          <li>Detail is capped by natural language: a caption carrying per-object attributes, hierarchy and relations would be deeply unnatural text</li>
+        </ul>
+      </div>
+      <div class="contribution-card">
+        <span class="contribution-number">② <span class="card-mood">:(</span></span>
+        <p class="contribution-title">Bottom-up: detections → region descriptions</p>
+        <p>Detect or segment regions first, then describe each one independently.</p>
+        <ul class="card-points">
+          <li>multiple models, compounding failure modes</li>
+          <li>Nothing links objects to each other or to the scene</li>
+          <li>Bounded by whatever the detector predicts. A class-agnostic proposal model lifts the vocabulary limit, but the annotation is still confined to what it proposes — anything it does not is never annotated</li>
+        </ul>
+      </div>
+      <div class="contribution-card card-highlight">
+        <span class="contribution-number">✓</span>
+        <p class="contribution-title">STRAP — one structured pass</p>
+        <p>A single frozen MLLM emits every field together, constrained to the schema.</p>
+        <ul class="card-points">
+          <li>Boxes, labels, attributes, relations and scene context in one record</li>
+          <li>No stages to glue together: nothing to threshold, match or tune between models</li>
+          <li>Shared object ids keep the record consistent by construction, so no field is bound to the wrong region</li>
+          <li>Open vocabulary: the model decides what is in the image and describes it in full view of the scene</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="method-steps">
+      <div class="step">
+        <div class="step-title">Input</div>
+        <div class="step-desc">Web image + fixed text prompt + fixed JSON schema</div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step">
+        <div class="step-title">Frozen MLLM</div>
+        <div class="step-desc">Decoding constrained to the schema</div>
+      </div>
+      <div class="step-arrow">→</div>
+      <div class="step current">
+        <div class="step-title">One record per image ✓</div>
+        <div class="step-desc">Parses without post-editing; objects localized and described</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:2.75rem;">Choosing the MLLM</h3>
+    <p>We compared two MLLMs against Visual Genome ground truth: <strong>GPT-5.4</strong> (closed API) and <strong><a href="https://huggingface.co/Intel/Qwen3.6-35B-A3B-int4-mixed-AutoRound" target="_blank" rel="noopener">Qwen3.6-35B-A3B</a></strong> (open weights, ~35B parameters, runs locally on a single 40&nbsp;GB A100 GPU). The open model localizes better; the closed one is slightly ahead on semantics. While a promptable segmenter like SAM3 can mitigate the localization limitations of GPT-5.4 (or extend Qwen annots with masks), the cost makes the choice clear: a paid API is prohibitively expensive for 2M images. STRAP is therefore generated with Qwen3.6-35B-A3B, which also makes the run exactly reproducible.</p>
+    <div class="table-key">
+      <span><strong>Qwen3.6-35B-A3B (chosen)</strong> — open weights, better localization (immediately usable without detector/segmenter refinements), runs on a single 40&nbsp;GB A100, reproducible, scales to 2M images</span>
+      <span><strong>GPT-5.4</strong> — closed API, slightly better semantics, prohibitively expensive at 2M-image scale</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SCHEMA ===================== -->
+<section id="schema">
+  <div class="container">
+    <span class="section-label">Annotation Schema</span>
+    <h2>What a Record Contains</h2>
+    <p>Each record carries two kinds of fields. All fields of one object share an object id, so each stays bound to its region.</p>
+
+    <div class="contribution-grid">
+      <div class="contribution-card">
+        <span class="contribution-number">①</span>
+        <div class="contribution-title">Image-level fields</div>
+        <p>A short summary of the image, the scene context, and the interactions between objects.</p>
+      </div>
+      <div class="contribution-card">
+        <span class="contribution-number">②</span>
+        <div class="contribution-title">Object-level fields</div>
+        <p>For each object: a normalized bounding box, a basic-level label, coarser and finer hierarchy levels, and a caption-style description of the region.</p>
+      </div>
+    </div>
+
+    <p style="margin-top:2.25rem;">The <strong><a href="https://en.wikipedia.org/wiki/Basic_category" target="_blank" rel="noopener">basic level</a></strong> is the one people name by default — <em>dog</em> rather than <em>animal</em> or <em>retriever</em>. The coarser and finer hierarchy levels sit on either side of it, giving each object a three-level semantic hierarchy.</p>
+
+    <!-- Abridged from the real record for CC3M image 003111502 — the horse-race card (examples.html#s1-cc3m-9). Every value shown is verbatim from that record; "…" marks elisions. -->
+    <div class="record-figure">
+      <figure class="record-img">
+        <img src="assets/images/record_example_003111502.jpg" alt="Web photo of a horse race: the leading jockey in lime green and blue silks rides a dark horse, with more jockeys and horses behind. Boxes 1 and 2 mark the jockey and horse described in the record." width="560" height="373" loading="lazy">
+        <span class="rbox" style="left:60%;top:7%;width:25%;height:81%;--oc:#dc3232;--obg:rgba(220,50,50,0.14);"><span class="rbox-tag">1</span></span>
+        <span class="rbox" style="left:57%;top:49%;width:25%;height:51%;--oc:#3296dc;--obg:rgba(50,150,220,0.14);"><span class="rbox-tag">2</span></span>
+      </figure>
+      <pre class="json-block"><span class="jkey">{</span>
+  <span class="jkey">"image_summary"</span>: <span class="jstr">"A dynamic action shot of a horse race, featuring several jockeys on their horses galloping towards the viewer. …"</span>,
+  <span class="jkey">"scene_context"</span>: <span class="jstr">"An outdoor horse racing track during a race, with a blurred background of spectators and track infrastructure."</span>,
+  <span class="jkey">"objects"</span>: [
+    <span class="jkey">{</span> <span class="jkey">"id"</span>: 1, <span class="jkey">"basic_label"</span>: <span class="jstr">"jockey"</span>, <span class="jkey">"salience"</span>: 0.95, <span class="jkey">"visibility"</span>: <span class="jstr">"fully_visible"</span>,
+      <span class="jkey">"brief_description"</span>: <span class="jstr">"Jockey in lime green and blue silks riding a dark horse in the foreground."</span>,
+      <span class="jkey">"location"</span>: <span class="jkey">{</span> <span class="jkey">"bounding_box"</span>: [0.60, 0.07, 0.85, 0.88], … <span class="jkey">}</span>,
+      <span class="jkey">"hierarchy"</span>: <span class="jkey">{</span> <span class="jkey">"coarser_levels"</span>: [<span class="jkey">{</span> <span class="jkey">"label"</span>: <span class="jstr">"person"</span>, … <span class="jkey">}</span>, <span class="jkey">{</span> <span class="jkey">"label"</span>: <span class="jstr">"human"</span>, … <span class="jkey">}</span>], … <span class="jkey">}</span>,
+      <span class="jkey">"intrinsic_parts"</span>: [<span class="jstr">"head"</span>, <span class="jstr">"torso"</span>, <span class="jstr">"left_arm"</span>, <span class="jstr">"right_arm"</span>, <span class="jstr">"left_hand"</span>, …],
+      <span class="jkey">"associated_items"</span>: [<span class="jkey">{</span> <span class="jkey">"item"</span>: <span class="jstr">"light green helmet"</span>, <span class="jkey">"relation"</span>: <span class="jstr">"worn_on"</span>, <span class="jkey">"covers"</span>: [<span class="jstr">"head"</span>], … <span class="jkey">}</span>, …],
+      <span class="jkey">"text_on_object"</span>: [<span class="jkey">{</span> <span class="jkey">"text"</span>: <span class="jstr">"AIR MURYS"</span>, … <span class="jkey">}</span>], … <span class="jkey">}</span>,
+    <span class="jkey">{</span> <span class="jkey">"id"</span>: 2, <span class="jkey">"basic_label"</span>: <span class="jstr">"horse"</span>, <span class="jkey">"salience"</span>: 0.9, … <span class="jkey">}</span>,
+    <span class="jell">… 7 more objects</span>
+  ],
+  <span class="jkey">"interactions"</span>: [
+    <span class="jkey">{</span> <span class="jkey">"object_ids"</span>: [1, 2], <span class="jkey">"kind"</span>: <span class="jstr">"riding"</span>, <span class="jkey">"note"</span>: <span class="jstr">"Jockey 1 is riding horse 2."</span>, … <span class="jkey">}</span>, …
+  ],
+  …
+<span class="jkey">}</span></pre>
+    </div>
+    <p class="fig-caption"><span class="fig-label">Excerpt of a real record.</span> Abridged from the record for the <a href="examples.html#s1-cc3m-9" target="_blank">horse-race example</a> in the gallery (CC3M image 003111502); ellipses mark elided fields. The exact <a href="examples.html#prompt" target="_blank">prompt</a> and <a href="examples.html#schema" target="_blank">JSON schema</a> are released with the dataset and shown in full in the <a href="examples.html" target="_blank">examples gallery</a>.</p>
+
+    <p style="margin-top:1.75rem;">The schema is designed to cover a wide range of object-centric data — from hierarchy, pose and state to multi-object interactions and OCR — spanning common use cases. It is not fixed: the community can easily extend the annotation pipeline to other use cases by adapting the prompt and the output schema.</p>
+  </div>
+</section>
+
+<!-- ===================== EXAMPLES ===================== -->
+<section id="examples">
+  <div class="container">
+    <span class="section-label">Annotation Examples</span>
+    <h2>See the Records</h2>
+    <div class="examples-cta">
+      <p>Real web images with their complete STRAP records — boxes, labels, descriptions and scene context — exactly as the MLLM model produced them.</p>
+      <a class="btn btn-explore" href="examples.html" target="_blank">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Open the Annotation Gallery
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DATA ===================== -->
+<section id="data">
+  <div class="container">
+    <span class="section-label">Data</span>
+    <h2>The STRAP Release</h2>
+
+    <div class="includes-strip">
+      <span class="includes-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>2M structured records</span>
+      <span class="includes-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Annotation prompt</span>
+      <span class="includes-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>JSON output schema</span>
+      <span class="includes-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Open MLLM model (Qwen3.6-35B-A3B)</span>
+      <span class="includes-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>Annotation pipeline</span>
+    </div>
+
+    <p>Images come from two standard contrastive-VLM training corpora: <strong>CC3M</strong> (1M) and <strong>DataComp-1B</strong> (1M). STRAP uses only their images — every word of text in the dataset is generated by the MLLM model.</p>
+
+    <h3 style="margin-top:2.5rem;">Dataset Summary</h3>
+    <div class="table-scroll">
+      <table class="data-table">
+        <thead>
+          <tr><th></th><th><code>cc3m</code></th><th><code>datacomp</code></th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Images (rows)</td><td>1,000,000</td><td>1,000,000</td></tr>
+          <tr><td>Annotated objects</td><td>6,229,195</td><td>4,121,158</td></tr>
+          <tr><td>Objects per image (mean)</td><td>6.2</td><td>4.1</td></tr>
+          <tr><td>Image source</td><td>CC3M</td><td>DataComp-1B</td></tr>
+          <tr><td>Primary join key</td><td><code>tsv_index</code> (row in Google's CC3M TSV)</td><td><code>uid</code> (DataComp-1B sample ID)</td></tr>
+          <tr><td>MLLM model</td><td colspan="2"><a href="https://huggingface.co/Intel/Qwen3.6-35B-A3B-int4-mixed-AutoRound" target="_blank" rel="noopener">Qwen3.6-35B-A3B</a> — the same open model for both subsets</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fig-caption"><span class="fig-label">Join keys.</span> STRAP ships annotations only. Each record carries the key of its source sample, so the images are fetched from CC3M or DataComp-1B and joined locally.</p>
+
+    <p>The release also includes the annotation pipeline itself. Point it at data of your choice, adapt the prompt, and use any MLLM that supports structured JSON output.</p>
+
+    <div class="notice-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+      <div>
+        <strong>Licensing.</strong> The annotations — the records, the annotation prompt, and the JSON schema — are released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;4.0</a>, and the annotation-pipeline code under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT License</a>. The source images are not redistributed and remain under the terms of their original collections (CC3M, DataComp-1B).
+      </div>
+    </div>
+
+    <div class="notice-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <div>
+        <strong>Using STRAP? We would love to hear from you.</strong> Your experience with the data, the cool stuff you built with it, ideas for extending the schema — <a href="mailto:klara.janou@gmail.com">drop us a line</a> or start a discussion on the <a href="https://huggingface.co/datasets/vrg-prague/STRAP/discussions" target="_blank" rel="noopener">Hugging Face community tab</a>.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CITATION ===================== -->
+<section id="citation">
+  <div class="container">
+    <span class="section-label">Paper &amp; Citation</span>
+    <h2>Coming Soon</h2>
+
+    <div class="notice-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <div>
+        <strong>Paper coming soon.</strong> STRAP is introduced as the supervision behind SEAR-VLM, a method for turning a pretrained VLM into a region encoder. The preprint will be posted on <strong>arXiv</strong> soon and linked here.
+      </div>
+    </div>
+
+    <div class="paper-preview">
+      <span class="paper-preview-label">Preprint · on arXiv soon</span>
+      <h3 class="paper-preview-title">SEAR-VLM: Semantic Embedding for Any Region<br>Learned with Structured MLLM Annotations</h3>
+      <p class="paper-preview-authors">Klara Janouskova<sup>*</sup>, Zuzana Moravcikova<sup>*</sup>, Nikita Kisel, Jiri Matas</p>
+      <p>
+        We introduce <strong>SEAR-VLM</strong>, which turns a pretrained vision–language model (VLM) into a region encoder by conditioning its pooling head on the query region. Each image is encoded once, after which the supplied boxes or masks restrict pooling attention over its cached patch tokens to produce embeddings in the pretrained image–text space.
+      </p>
+      <p>
+        To supply its supervision, we introduce the <strong>STRAP</strong> (STructured Region Annotations single Pass) dataset. A single pass of an open-weight multimodal LLM (MLLM) returns a machine-readable record that jointly localizes and describes the objects in each image, avoiding multi-stage annotation pipelines. We annotate 2M web images with no human labels.
+      </p>
+      <p>
+        When finetuning only the pooling head, <strong>SEAR-SigLIP2</strong> improves over the frozen SigLIP2 readout on five fine-grained benchmarks by 15.6 percentage points on average, and by 11.8 percentage points on seven open-vocabulary region-recognition benchmarks. We also apply SEAR-VLM to DINOv3 and CLIP, outperforming all prior CLIP-based baselines.
+      </p>
+    </div>
+
+    <h3 style="margin-top:2.75rem;">BibTeX</h3>
+    <p>If you use this work, please cite:</p>
+    <div class="bibtex-wrapper">
+      <!-- TODO: replace with the real citation once the paper is public -->
+      <pre class="bibtex-block" id="bibtex">@article{janouskova2026searvlm,
+  author  = {Janouskova, Klara and Moravcikova, Zuzana and Kisel, Nikita and Matas, Jiri},
+  journal = {arXiv preprint},
+  title   = {{SEAR-VLM}: Semantic Embedding for Any Region Learned with Structured {MLLM} Annotations},
+  year    = {2026}
+}</pre>
+      <button class="copy-btn" onclick="copyBibtex()" id="copyBtn">
+        <svg id="copyIcon" xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        <span id="copyLabel">Copy</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <a class="footer-link" href="#" style="pointer-events:none;opacity:0.5;" aria-disabled="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Paper (arXiv)
+      </a>
+      <a class="footer-link" href="examples.html" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        Annotation Gallery
+      </a>
+      <a class="footer-link" href="https://huggingface.co/datasets/vrg-prague/STRAP" target="_blank" rel="noopener">
+        <img src="assets/images/hf_logo.svg" alt="" width="16" height="15">
+        Dataset
+      </a>
+      <a class="footer-link" href="mailto:klara.janou@gmail.com">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Contact
+      </a>
+    </div>
+    <a class="footer-vrg" href="https://vrg.fel.cvut.cz/" target="_blank" rel="noopener" title="Visual Recognition Group">
+      <img src="assets/images/vrg_favicon.png" alt="VRG logo">
+    </a>
+    <p style="color:var(--subtle);font-size:0.78rem;">Visual Recognition Group · Czech Technical University in Prague</p>
+    <p style="color:var(--subtle);font-size:0.74rem;margin-top:0.4rem;">Annotations released under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · code under the <a href="https://opensource.org/license/mit" target="_blank" rel="noopener">MIT License</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
