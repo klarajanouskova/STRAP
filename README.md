@@ -19,9 +19,9 @@ Klara Janouskova\*, Zuzana Moravcikova\*, Nikita Kisel, Jiri Matas — Visual Re
 > pipelines. We annotate 2M web images with no human labels.
 >
 > When finetuning only the pooling head, **SEAR-SigLIP2** improves over the frozen SigLIP2 readout
-> on five fine-grained benchmarks by 15.6 percentage points on average, and by 11.8 percentage
+> on five fine-grained benchmarks by 15.2 percentage points on average, and by 11.8 percentage
 > points on seven open-vocabulary region-recognition benchmarks. We also apply SEAR-VLM to DINOv3
-> and CLIP, outperforming all prior CLIP-based baselines.
+> and CLIP, outperforming all evaluated region embedding methods.
 
 Paper: [arXiv:2612.35003](https://arxiv.org/abs/2612.35003) (AAAI 2027).
 
