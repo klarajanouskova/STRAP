@@ -3,7 +3,7 @@
 The STRAP project website — a static single-page site, no build step.
 Layout inspired by the [ImageNet `neurips-blog` site](https://github.com/klarajanouskova/ImageNet/tree/neurips-blog).
 
-## Paper — coming soon
+## Paper
 
 **SEAR-VLM: Semantic Embedding for Any Region Learned with Structured MLLM Annotations**
 Klara Janouskova\*, Zuzana Moravcikova\*, Nikita Kisel, Jiri Matas — Visual Recognition Group, CTU in Prague (\*equal contribution)
@@ -23,7 +23,7 @@ Klara Janouskova\*, Zuzana Moravcikova\*, Nikita Kisel, Jiri Matas — Visual Re
 > points on seven open-vocabulary region-recognition benchmarks. We also apply SEAR-VLM to DINOv3
 > and CLIP, outperforming all prior CLIP-based baselines.
 
-The preprint will be posted on arXiv soon and linked from the site once it is public.
+Paper: [arXiv:2612.35003](https://arxiv.org/abs/2612.35003) (AAAI 2027).
 
 ## Structure
 
@@ -55,11 +55,11 @@ Search `index.html` for `TODO`:
 - [x] Annotation pipeline figure — lives at `assets/images/annot_pipeline.png`, shown in the above-the-fold teaser (source: `annot_pipeline.pdf` in the AAAI paper repo)
 - [x] Author list, affiliations, point-of-contact email
 - [x] Venue badge (AAAI 2027)
-- [ ] Paper (arXiv) links — nav, hero, footer (currently disabled)
+- [x] Paper (arXiv) links — nav, hero, footer
 - [ ] Dataset (Hugging Face) links — nav, hero, data section, footer (currently disabled)
 - [x] Code repository links
 - [x] Paper title + abstract (SEAR-VLM) shown in the "Paper &amp; Citation" section
-- [ ] Real BibTeX entry (placeholder uses the SEAR-VLM title; needs the arXiv id/eprint fields)
+- [x] Real BibTeX entry
 - [ ] Illustrative JSON record in the Schema section — align field names with the released schema
 
 ## Deploying
