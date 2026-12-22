@@ -1,0 +1,736 @@
+{
+ "tsv_index": 912075,
+ "url": "http://media.morristechnology.com/webmedia/upload/santa_clarita/article/2016/04/30/0501_news_Summer_Meltdown_dw_02.jpg",
+ "original_caption": "members of the band person perform on one of stages during the 13th festival held on saturday .",
+ "width": 640,
+ "height": 480,
+ "cc3m_wds_key": "000000007",
+ "image_summary": "A medium shot of two male musicians performing on an outdoor stage. The musician on the left plays a trumpet, and the one on the right plays a trombone. They are in front of a large red banner with text.",
+ "scene_context": "An outdoor music festival stage during the daytime, indicated by the bright lighting and a large promotional banner in the background.",
+ "objects": [
+  {
+   "id": 1,
+   "basic_label": "musician",
+   "salience": 0.8999999761581421,
+   "brief_description": "A male musician playing a trumpet.",
+   "visibility": "fully_visible",
+   "anchor_point": [
+    0.3199999928474426,
+    0.550000011920929
+   ],
+   "bounding_box": [
+    0.18000000715255737,
+    0.3199999928474426,
+    0.46000000834465027,
+    0.9399999976158142
+   ],
+   "bounding_description": "center-left foreground",
+   "count": 1,
+   "group_id": null,
+   "occluded_by_id": null,
+   "rendition": null,
+   "hierarchy": {
+    "coarser_levels": [
+     {
+      "label": "person",
+      "confidence": 1.0
+     },
+     {
+      "label": "human",
+      "confidence": 1.0
+     },
+     {
+      "label": "adult",
+      "confidence": 0.949999988079071
+     }
+    ],
+    "basic_confidence": 1.0,
+    "finer_levels": [
+     {
+      "label": "male",
+      "confidence": 0.949999988079071
+     }
+    ],
+    "confidence_note": null
+   },
+   "confusable_with": [
+    {
+     "label": "singer",
+     "reason": "Both are performing on stage with microphones, but the primary action is playing an instrument."
+    },
+    {
+     "label": "trumpeter",
+     "reason": "This is a more specific and accurate label, but 'musician' is the more general basic label."
+    }
+   ],
+   "context_typicality": {
+    "is_typical_context": true,
+    "context_note": null
+   },
+   "intrinsic_parts": [
+    "head",
+    "torso",
+    "left_arm",
+    "right_arm",
+    "left_hand",
+    "right_hand",
+    "face"
+   ],
+   "associated_items": [
+    {
+     "item": "silver trumpet",
+     "relation": "held_by",
+     "covers": [
+      "left_hand",
+      "right_hand"
+     ],
+     "object_id": 2
+    },
+    {
+     "item": "sunglasses",
+     "relation": "worn_on",
+     "covers": [
+      "face"
+     ],
+     "object_id": null
+    },
+    {
+     "item": "black tank top",
+     "relation": "worn_on",
+     "covers": [
+      "torso"
+     ],
+     "object_id": null
+    },
+    {
+     "item": "necklace",
+     "relation": "worn_on",
+     "covers": [
+      "torso"
+     ],
+     "object_id": null
+    },
+    {
+     "item": "watch",
+     "relation": "worn_on",
+     "covers": [
+      "left_arm"
+     ],
+     "object_id": null
+    }
+   ],
+   "attributes": {
+    "colors": [
+     "black",
+     "skin tone",
+     "silver"
+    ],
+    "materials": [
+     "metal",
+     "fabric",
+     "plastic"
+    ],
+    "pose_or_state": "standing, playing instrument",
+    "size_cue": "average adult male",
+    "expression": "focused",
+    "markings": [
+     "tattoo on left forearm"
+    ],
+    "clothing": [
+     "black tank top",
+     "necklace",
+     "sunglasses"
+    ],
+    "condition": "new",
+    "other": [
+     "hair tied back in a bun"
+    ]
+   },
+   "text_on_object": [
+    {
+     "text": "Autism Speaks",
+     "location_on_object": "on the banner behind the musician",
+     "legibility": "partial"
+    }
+   ],
+   "recognition_requires_text": false,
+   "recognition_requires_context": false
+  },
+  {
+   "id": 2,
+   "basic_label": "trumpet",
+   "salience": 0.699999988079071,
+   "brief_description": "A silver trumpet being played.",
+   "visibility": "fully_visible",
+   "anchor_point": [
+    0.2199999988079071,
+    0.44999998807907104
+   ],
+   "bounding_box": [
+    0.10999999940395355,
+    0.3499999940395355,
+    0.33000001311302185,
+    0.5199999809265137
+   ],
+   "bounding_description": "held by the musician on the left",
+   "count": 1,
+   "group_id": null,
+   "occluded_by_id": null,
+   "rendition": null,
+   "hierarchy": {
+    "coarser_levels": [
+     {
+      "label": "musical instrument",
+      "confidence": 1.0
+     },
+     {
+      "label": "brass instrument",
+      "confidence": 1.0
+     },
+     {
+      "label": "wind instrument",
+      "confidence": 1.0
+     }
+    ],
+    "basic_confidence": 1.0,
+    "finer_levels": [],
+    "confidence_note": null
+   },
+   "confusable_with": [
+    {
+     "label": "cornet",
+     "reason": "Visually very similar, but the trumpet's longer tubing and different mouthpiece shape are distinguishable."
+    },
+    {
+     "label": "flugelhorn",
+     "reason": "Also similar, but typically has a more conical bore and a different bell shape."
+    }
+   ],
+   "context_typicality": {
+    "is_typical_context": true,
+    "context_note": null
+   },
+   "intrinsic_parts": [
+    "bell",
+    "valves",
+    "tubing",
+    "mouthpiece"
+   ],
+   "associated_items": [],
+   "attributes": {
+    "colors": [
+     "silver"
+    ],
+    "materials": [
+     "metal"
+    ],
+    "pose_or_state": "being played",
+    "size_cue": "standard size",
+    "expression": null,
+    "markings": [],
+    "clothing": [],
+    "condition": "shiny",
+    "other": []
+   },
+   "text_on_object": [],
+   "recognition_requires_text": false,
+   "recognition_requires_context": false
+  },
+  {
+   "id": 3,
+   "basic_label": "musician",
+   "salience": 0.8999999761581421,
+   "brief_description": "A male musician playing a trombone.",
+   "visibility": "fully_visible",
+   "anchor_point": [
+    0.6800000071525574,
+    0.5
+   ],
+   "bounding_box": [
+    0.3799999952316284,
+    0.17000000178813934,
+    0.8399999737739563,
+    0.9399999976158142
+   ],
+   "bounding_description": "center-right foreground",
+   "count": 1,
+   "group_id": null,
+   "occluded_by_id": null,
+   "rendition": null,
+   "hierarchy": {
+    "coarser_levels": [
+     {
+      "label": "person",
+      "confidence": 1.0
+     },
+     {
+      "label": "human",
+      "confidence": 1.0
+     },
+     {
+      "label": "adult",
+      "confidence": 0.949999988079071
+     }
+    ],
+    "basic_confidence": 1.0,
+    "finer_levels": [
+     {
+      "label": "male",
+      "confidence": 0.949999988079071
+     }
+    ],
+    "confidence_note": null
+   },
+   "confusable_with": [
+    {
+     "label": "singer",
+     "reason": "Both are performing on stage with microphones, but the primary action is playing an instrument."
+    },
+    {
+     "label": "trombonist",
+     "reason": "This is a more specific and accurate label, but 'musician' is the more general basic label."
+    }
+   ],
+   "context_typicality": {
+    "is_typical_context": true,
+    "context_note": null
+   },
+   "intrinsic_parts": [
+    "head",
+    "torso",
+    "left_arm",
+    "right_arm",
+    "left_hand",
+    "right_hand",
+    "face"
+   ],
+   "associated_items": [
+    {
+     "item": "gold-colored trombone",
+     "relation": "held_by",
+     "covers": [
+      "left_hand",
+      "right_hand"
+     ],
+     "object_id": 4
+    },
+    {
+     "item": "sunglasses",
+     "relation": "worn_on",
+     "covers": [
+      "face"
+     ],
+     "object_id": null
+    },
+    {
+     "item": "grey t-shirt",
+     "relation": "worn_on",
+     "covers": [
+      "torso"
+     ],
+     "object_id": null
+    },
+    {
+     "item": "blue jeans",
+     "relation": "worn_on",
+     "covers": [
+      "legs"
+     ],
+     "object_id": null
+    },
+    {
+     "item": "lanyard with badge",
+     "relation": "worn_on",
+     "covers": [
+      "torso"
+     ],
+     "object_id": null
+    }
+   ],
+   "attributes": {
+    "colors": [
+     "grey",
+     "blue",
+     "gold",
+     "skin tone"
+    ],
+    "materials": [
+     "metal",
+     "fabric",
+     "plastic"
+    ],
+    "pose_or_state": "standing, playing instrument",
+    "size_cue": "average adult male",
+    "expression": "focused",
+    "markings": [],
+    "clothing": [
+     "grey t-shirt",
+     "blue jeans",
+     "sunglasses",
+     "lanyard"
+    ],
+    "condition": "new",
+    "other": [
+     "curly dark hair"
+    ]
+   },
+   "text_on_object": [
+    {
+     "text": "Summer",
+     "location_on_object": "on the banner behind the musician",
+     "legibility": "partial"
+    },
+    {
+     "text": "Music F",
+     "location_on_object": "on the banner behind the musician",
+     "legibility": "partial"
+    }
+   ],
+   "recognition_requires_text": false,
+   "recognition_requires_context": false
+  },
+  {
+   "id": 4,
+   "basic_label": "trombone",
+   "salience": 0.699999988079071,
+   "brief_description": "A gold-colored trombone being played.",
+   "visibility": "fully_visible",
+   "anchor_point": [
+    0.550000011920929,
+    0.25
+   ],
+   "bounding_box": [
+    0.07000000029802322,
+    0.10000000149011612,
+    0.8500000238418579,
+    0.4000000059604645
+   ],
+   "bounding_description": "held by the musician on the right",
+   "count": 1,
+   "group_id": null,
+   "occluded_by_id": null,
+   "rendition": null,
+   "hierarchy": {
+    "coarser_levels": [
+     {
+      "label": "musical instrument",
+      "confidence": 1.0
+     },
+     {
+      "label": "brass instrument",
+      "confidence": 1.0
+     },
+     {
+      "label": "wind instrument",
+      "confidence": 1.0
+     }
+    ],
+    "basic_confidence": 1.0,
+    "finer_levels": [],
+    "confidence_note": null
+   },
+   "confusable_with": [
+    {
+     "label": "trumpet",
+     "reason": "Both are brass instruments, but the trombone's long slide is a key distinguishing feature."
+    }
+   ],
+   "context_typicality": {
+    "is_typical_context": true,
+    "context_note": null
+   },
+   "intrinsic_parts": [
+    "bell",
+    "slide",
+    "mouthpiece",
+    "tubing"
+   ],
+   "associated_items": [],
+   "attributes": {
+    "colors": [
+     "gold"
+    ],
+    "materials": [
+     "metal"
+    ],
+    "pose_or_state": "being played",
+    "size_cue": "standard size",
+    "expression": null,
+    "markings": [],
+    "clothing": [],
+    "condition": "shiny",
+    "other": []
+   },
+   "text_on_object": [],
+   "recognition_requires_text": false,
+   "recognition_requires_context": false
+  },
+  {
+   "id": 5,
+   "basic_label": "microphone",
+   "salience": 0.4000000059604645,
+   "brief_description": "A microphone on a stand.",
+   "visibility": "fully_visible",
+   "anchor_point": [
+    0.5600000023841858,
+    0.15000000596046448
+   ],
+   "bounding_box": [
+    0.5299999713897705,
+    0.10000000149011612,
+    0.6000000238418579,
+    0.18000000715255737
+   ],
+   "bounding_description": "top-center, in front of the trombone player",
+   "count": 1,
+   "group_id": null,
+   "occluded_by_id": null,
+   "rendition": null,
+   "hierarchy": null,
+   "confusable_with": [],
+   "context_typicality": null,
+   "intrinsic_parts": [],
+   "associated_items": [],
+   "attributes": {
+    "colors": [
+     "black",
+     "silver"
+    ],
+    "materials": [
+     "metal",
+     "plastic"
+    ],
+    "pose_or_state": "mounted on a stand",
+    "size_cue": null,
+    "expression": null,
+    "markings": [],
+    "clothing": [],
+    "condition": null,
+    "other": []
+   },
+   "text_on_object": [],
+   "recognition_requires_text": false,
+   "recognition_requires_context": false
+  },
+  {
+   "id": 6,
+   "basic_label": "microphone",
+   "salience": 0.4000000059604645,
+   "brief_description": "A microphone on a stand.",
+   "visibility": "fully_visible",
+   "anchor_point": [
+    0.07999999821186066,
+    0.3799999952316284
+   ],
+   "bounding_box": [
+    0.029999999329447746,
+    0.3499999940395355,
+    0.12999999523162842,
+    0.41999998688697815
+   ],
+   "bounding_description": "left side, in front of the trumpet player",
+   "count": 1,
+   "group_id": null,
+   "occluded_by_id": null,
+   "rendition": null,
+   "hierarchy": null,
+   "confusable_with": [],
+   "context_typicality": null,
+   "intrinsic_parts": [],
+   "associated_items": [],
+   "attributes": {
+    "colors": [
+     "black",
+     "silver"
+    ],
+    "materials": [
+     "metal",
+     "plastic"
+    ],
+    "pose_or_state": "mounted on a stand",
+    "size_cue": null,
+    "expression": null,
+    "markings": [],
+    "clothing": [],
+    "condition": null,
+    "other": []
+   },
+   "text_on_object": [],
+   "recognition_requires_text": false,
+   "recognition_requires_context": false
+  },
+  {
+   "id": 7,
+   "basic_label": "banner",
+   "salience": 0.30000001192092896,
+   "brief_description": "A large red banner with text.",
+   "visibility": "partially_visible",
+   "anchor_point": [
+    0.5,
+    0.4000000059604645
+   ],
+   "bounding_box": [
+    0.0,
+    0.0,
+    1.0,
+    0.9399999976158142
+   ],
+   "bounding_description": "background, spanning the width of the image",
+   "count": 1,
+   "group_id": null,
+   "occluded_by_id": null,
+   "rendition": null,
+   "hierarchy": null,
+   "confusable_with": [],
+   "context_typicality": null,
+   "intrinsic_parts": [],
+   "associated_items": [],
+   "attributes": {
+    "colors": [
+     "red",
+     "black",
+     "white",
+     "yellow"
+    ],
+    "materials": [
+     "fabric"
+    ],
+    "pose_or_state": "hanging",
+    "size_cue": "large",
+    "expression": null,
+    "markings": [
+     "text and graphics"
+    ],
+    "clothing": [],
+    "condition": null,
+    "other": []
+   },
+   "text_on_object": [
+    {
+     "text": "SUMMER",
+     "location_on_object": "top portion of the banner",
+     "legibility": "partial"
+    },
+    {
+     "text": "Autism Speaks",
+     "location_on_object": "middle-left portion of the banner",
+     "legibility": "partial"
+    },
+    {
+     "text": "Music F",
+     "location_on_object": "middle-right portion of the banner",
+     "legibility": "partial"
+    }
+   ],
+   "recognition_requires_text": true,
+   "recognition_requires_context": false
+  },
+  {
+   "id": 8,
+   "basic_label": "drum kit",
+   "salience": 0.20000000298023224,
+   "brief_description": "A drum kit.",
+   "visibility": "partially_visible",
+   "anchor_point": [
+    0.15000000596046448,
+    0.8500000238418579
+   ],
+   "bounding_box": [
+    0.0,
+    0.75,
+    0.25,
+    0.9399999976158142
+   ],
+   "bounding_description": "bottom-left background",
+   "count": 1,
+   "group_id": null,
+   "occluded_by_id": null,
+   "rendition": null,
+   "hierarchy": null,
+   "confusable_with": [],
+   "context_typicality": null,
+   "intrinsic_parts": [],
+   "associated_items": [],
+   "attributes": {
+    "colors": [
+     "silver",
+     "black"
+    ],
+    "materials": [
+     "metal",
+     "plastic"
+    ],
+    "pose_or_state": "set up",
+    "size_cue": null,
+    "expression": null,
+    "markings": [],
+    "clothing": [],
+    "condition": null,
+    "other": []
+   },
+   "text_on_object": [],
+   "recognition_requires_text": false,
+   "recognition_requires_context": true
+  }
+ ],
+ "interactions": [
+  {
+   "object_ids": [
+    1,
+    2
+   ],
+   "kind": "playing",
+   "direction": {
+    "from_object_id": 1,
+    "to_object_id": 2,
+    "is_directional": true
+   },
+   "note": null
+  },
+  {
+   "object_ids": [
+    3,
+    4
+   ],
+   "kind": "playing",
+   "direction": {
+    "from_object_id": 3,
+    "to_object_id": 4,
+    "is_directional": true
+   },
+   "note": null
+  },
+  {
+   "object_ids": [
+    1,
+    3
+   ],
+   "kind": "standing_next_to",
+   "direction": {
+    "from_object_id": null,
+    "to_object_id": null,
+    "is_directional": false
+   },
+   "note": "The two musicians are standing next to each other on stage."
+  }
+ ],
+ "global_text": [
+  {
+   "text": "SUMMER",
+   "location": "on the background banner",
+   "legibility": "partial"
+  },
+  {
+   "text": "Autism Speaks",
+   "location": "on the background banner",
+   "legibility": "partial"
+  },
+  {
+   "text": "Music F",
+   "location": "on the background banner",
+   "legibility": "partial"
+  }
+ ],
+ "uncertain_items": [],
+ "annotation_json": "{\"image_summary\": \"A medium shot of two male musicians performing on an outdoor stage. The musician on the left plays a trumpet, and the one on the right plays a trombone. They are in front of a large red banner with text.\", \"scene_context\": \"An outdoor music festival stage during the daytime, indicated by the bright lighting and a large promotional banner in the background.\", \"objects\": [{\"id\": 1, \"count\": 1, \"group_id\": null, \"salience\": 0.9, \"brief_description\": \"A male musician playing a trumpet.\", \"basic_label\": \"musician\", \"rendition\": null, \"recognition_requires_text\": false, \"recognition_requires_context\": false, \"hierarchy\": {\"coarser_levels\": [{\"label\": \"person\", \"confidence\": 1.0}, {\"label\": \"human\", \"confidence\": 1.0}, {\"label\": \"adult\", \"confidence\": 0.95}], \"basic_confidence\": 1.0, \"finer_levels\": [{\"label\": \"male\", \"confidence\": 0.95}], \"confidence_note\": null}, \"confusable_with\": [{\"class\": \"singer\", \"reason\": \"Both are performing on stage with microphones, but the primary action is playing an instrument.\"}, {\"class\": \"trumpeter\", \"reason\": \"This is a more specific and accurate label, but 'musician' is the more general basic label.\"}], \"context_typicality\": {\"is_typical_context\": true, \"context_note\": null}, \"location\": {\"anchor_point\": [0.32, 0.55], \"bounding_box\": [0.18, 0.32, 0.46, 0.94]}, \"bounding_description\": \"center-left foreground\", \"visibility\": \"fully_visible\", \"occluded_by_id\": null, \"intrinsic_parts\": [\"head\", \"torso\", \"left_arm\", \"right_arm\", \"left_hand\", \"right_hand\", \"face\"], \"associated_items\": [{\"item\": \"silver trumpet\", \"relation\": \"held_by\", \"covers\": [\"left_hand\", \"right_hand\"], \"object_id\": 2}, {\"item\": \"sunglasses\", \"relation\": \"worn_on\", \"covers\": [\"face\"], \"object_id\": null}, {\"item\": \"black tank top\", \"relation\": \"worn_on\", \"covers\": [\"torso\"], \"object_id\": null}, {\"item\": \"necklace\", \"relation\": \"worn_on\", \"covers\": [\"torso\"], \"object_id\": null}, {\"item\": \"watch\", \"relation\": \"worn_on\", \"covers\": [\"left_arm\"], \"object_id\": null}], \"attributes\": {\"colors\": [\"black\", \"skin tone\", \"silver\"], \"materials\": [\"metal\", \"fabric\", \"plastic\"], \"pose_or_state\": \"standing, playing instrument\", \"size_cue\": \"average adult male\", \"expression\": \"focused\", \"markings\": [\"tattoo on left forearm\"], \"clothing\": [\"black tank top\", \"necklace\", \"sunglasses\"], \"condition\": \"new\", \"other\": [\"hair tied back in a bun\"]}, \"text_on_object\": [{\"text\": \"Autism Speaks\", \"location_on_object\": \"on the banner behind the musician\", \"legibility\": \"partial\"}]}, {\"id\": 2, \"count\": 1, \"group_id\": null, \"salience\": 0.7, \"brief_description\": \"A silver trumpet being played.\", \"basic_label\": \"trumpet\", \"rendition\": null, \"recognition_requires_text\": false, \"recognition_requires_context\": false, \"hierarchy\": {\"coarser_levels\": [{\"label\": \"musical instrument\", \"confidence\": 1.0}, {\"label\": \"brass instrument\", \"confidence\": 1.0}, {\"label\": \"wind instrument\", \"confidence\": 1.0}], \"basic_confidence\": 1.0, \"finer_levels\": [], \"confidence_note\": null}, \"confusable_with\": [{\"class\": \"cornet\", \"reason\": \"Visually very similar, but the trumpet's longer tubing and different mouthpiece shape are distinguishable.\"}, {\"class\": \"flugelhorn\", \"reason\": \"Also similar, but typically has a more conical bore and a different bell shape.\"}], \"context_typicality\": {\"is_typical_context\": true, \"context_note\": null}, \"location\": {\"anchor_point\": [0.22, 0.45], \"bounding_box\": [0.11, 0.35, 0.33, 0.52]}, \"bounding_description\": \"held by the musician on the left\", \"visibility\": \"fully_visible\", \"occluded_by_id\": null, \"intrinsic_parts\": [\"bell\", \"valves\", \"tubing\", \"mouthpiece\"], \"associated_items\": [], \"attributes\": {\"colors\": [\"silver\"], \"materials\": [\"metal\"], \"pose_or_state\": \"being played\", \"size_cue\": \"standard size\", \"expression\": null, \"markings\": [], \"clothing\": [], \"condition\": \"shiny\", \"other\": []}, \"text_on_object\": []}, {\"id\": 3, \"count\": 1, \"group_id\": null, \"salience\": 0.9, \"brief_description\": \"A male musician playing a trombone.\", \"basic_label\": \"musician\", \"rendition\": null, \"recognition_requires_text\": false, \"recognition_requires_context\": false, \"hierarchy\": {\"coarser_levels\": [{\"label\": \"person\", \"confidence\": 1.0}, {\"label\": \"human\", \"confidence\": 1.0}, {\"label\": \"adult\", \"confidence\": 0.95}], \"basic_confidence\": 1.0, \"finer_levels\": [{\"label\": \"male\", \"confidence\": 0.95}], \"confidence_note\": null}, \"confusable_with\": [{\"class\": \"singer\", \"reason\": \"Both are performing on stage with microphones, but the primary action is playing an instrument.\"}, {\"class\": \"trombonist\", \"reason\": \"This is a more specific and accurate label, but 'musician' is the more general basic label.\"}], \"context_typicality\": {\"is_typical_context\": true, \"context_note\": null}, \"location\": {\"anchor_point\": [0.68, 0.5], \"bounding_box\": [0.38, 0.17, 0.84, 0.94]}, \"bounding_description\": \"center-right foreground\", \"visibility\": \"fully_visible\", \"occluded_by_id\": null, \"intrinsic_parts\": [\"head\", \"torso\", \"left_arm\", \"right_arm\", \"left_hand\", \"right_hand\", \"face\"], \"associated_items\": [{\"item\": \"gold-colored trombone\", \"relation\": \"held_by\", \"covers\": [\"left_hand\", \"right_hand\"], \"object_id\": 4}, {\"item\": \"sunglasses\", \"relation\": \"worn_on\", \"covers\": [\"face\"], \"object_id\": null}, {\"item\": \"grey t-shirt\", \"relation\": \"worn_on\", \"covers\": [\"torso\"], \"object_id\": null}, {\"item\": \"blue jeans\", \"relation\": \"worn_on\", \"covers\": [\"legs\"], \"object_id\": null}, {\"item\": \"lanyard with badge\", \"relation\": \"worn_on\", \"covers\": [\"torso\"], \"object_id\": null}], \"attributes\": {\"colors\": [\"grey\", \"blue\", \"gold\", \"skin tone\"], \"materials\": [\"metal\", \"fabric\", \"plastic\"], \"pose_or_state\": \"standing, playing instrument\", \"size_cue\": \"average adult male\", \"expression\": \"focused\", \"markings\": [], \"clothing\": [\"grey t-shirt\", \"blue jeans\", \"sunglasses\", \"lanyard\"], \"condition\": \"new\", \"other\": [\"curly dark hair\"]}, \"text_on_object\": [{\"text\": \"Summer\", \"location_on_object\": \"on the banner behind the musician\", \"legibility\": \"partial\"}, {\"text\": \"Music F\", \"location_on_object\": \"on the banner behind the musician\", \"legibility\": \"partial\"}]}, {\"id\": 4, \"count\": 1, \"group_id\": null, \"salience\": 0.7, \"brief_description\": \"A gold-colored trombone being played.\", \"basic_label\": \"trombone\", \"rendition\": null, \"recognition_requires_text\": false, \"recognition_requires_context\": false, \"hierarchy\": {\"coarser_levels\": [{\"label\": \"musical instrument\", \"confidence\": 1.0}, {\"label\": \"brass instrument\", \"confidence\": 1.0}, {\"label\": \"wind instrument\", \"confidence\": 1.0}], \"basic_confidence\": 1.0, \"finer_levels\": [], \"confidence_note\": null}, \"confusable_with\": [{\"class\": \"trumpet\", \"reason\": \"Both are brass instruments, but the trombone's long slide is a key distinguishing feature.\"}], \"context_typicality\": {\"is_typical_context\": true, \"context_note\": null}, \"location\": {\"anchor_point\": [0.55, 0.25], \"bounding_box\": [0.07, 0.1, 0.85, 0.4]}, \"bounding_description\": \"held by the musician on the right\", \"visibility\": \"fully_visible\", \"occluded_by_id\": null, \"intrinsic_parts\": [\"bell\", \"slide\", \"mouthpiece\", \"tubing\"], \"associated_items\": [], \"attributes\": {\"colors\": [\"gold\"], \"materials\": [\"metal\"], \"pose_or_state\": \"being played\", \"size_cue\": \"standard size\", \"expression\": null, \"markings\": [], \"clothing\": [], \"condition\": \"shiny\", \"other\": []}, \"text_on_object\": []}, {\"id\": 5, \"count\": 1, \"group_id\": null, \"salience\": 0.4, \"brief_description\": \"A microphone on a stand.\", \"basic_label\": \"microphone\", \"rendition\": null, \"recognition_requires_text\": false, \"recognition_requires_context\": false, \"hierarchy\": null, \"confusable_with\": [], \"context_typicality\": null, \"location\": {\"anchor_point\": [0.56, 0.15], \"bounding_box\": [0.53, 0.1, 0.6, 0.18]}, \"bounding_description\": \"top-center, in front of the trombone player\", \"visibility\": \"fully_visible\", \"occluded_by_id\": null, \"intrinsic_parts\": [], \"associated_items\": [], \"attributes\": {\"colors\": [\"black\", \"silver\"], \"materials\": [\"metal\", \"plastic\"], \"pose_or_state\": \"mounted on a stand\", \"size_cue\": null, \"expression\": null, \"markings\": [], \"clothing\": [], \"condition\": null, \"other\": []}, \"text_on_object\": []}, {\"id\": 6, \"count\": 1, \"group_id\": null, \"salience\": 0.4, \"brief_description\": \"A microphone on a stand.\", \"basic_label\": \"microphone\", \"rendition\": null, \"recognition_requires_text\": false, \"recognition_requires_context\": false, \"hierarchy\": null, \"confusable_with\": [], \"context_typicality\": null, \"location\": {\"anchor_point\": [0.08, 0.38], \"bounding_box\": [0.03, 0.35, 0.13, 0.42]}, \"bounding_description\": \"left side, in front of the trumpet player\", \"visibility\": \"fully_visible\", \"occluded_by_id\": null, \"intrinsic_parts\": [], \"associated_items\": [], \"attributes\": {\"colors\": [\"black\", \"silver\"], \"materials\": [\"metal\", \"plastic\"], \"pose_or_state\": \"mounted on a stand\", \"size_cue\": null, \"expression\": null, \"markings\": [], \"clothing\": [], \"condition\": null, \"other\": []}, \"text_on_object\": []}, {\"id\": 7, \"count\": 1, \"group_id\": null, \"salience\": 0.3, \"brief_description\": \"A large red banner with text.\", \"basic_label\": \"banner\", \"rendition\": null, \"recognition_requires_text\": true, \"recognition_requires_context\": false, \"hierarchy\": null, \"confusable_with\": [], \"context_typicality\": null, \"location\": {\"anchor_point\": [0.5, 0.4], \"bounding_box\": [0.0, 0.0, 1.0, 0.94]}, \"bounding_description\": \"background, spanning the width of the image\", \"visibility\": \"partially_visible\", \"occluded_by_id\": null, \"intrinsic_parts\": [], \"associated_items\": [], \"attributes\": {\"colors\": [\"red\", \"black\", \"white\", \"yellow\"], \"materials\": [\"fabric\"], \"pose_or_state\": \"hanging\", \"size_cue\": \"large\", \"expression\": null, \"markings\": [\"text and graphics\"], \"clothing\": [], \"condition\": null, \"other\": []}, \"text_on_object\": [{\"text\": \"SUMMER\", \"location_on_object\": \"top portion of the banner\", \"legibility\": \"partial\"}, {\"text\": \"Autism Speaks\", \"location_on_object\": \"middle-left portion of the banner\", \"legibility\": \"partial\"}, {\"text\": \"Music F\", \"location_on_object\": \"middle-right portion of the banner\", \"legibility\": \"partial\"}]}, {\"id\": 8, \"count\": 1, \"group_id\": null, \"salience\": 0.2, \"brief_description\": \"A drum kit.\", \"basic_label\": \"drum kit\", \"rendition\": null, \"recognition_requires_text\": false, \"recognition_requires_context\": true, \"hierarchy\": null, \"confusable_with\": [], \"context_typicality\": null, \"location\": {\"anchor_point\": [0.15, 0.85], \"bounding_box\": [0.0, 0.75, 0.25, 0.94]}, \"bounding_description\": \"bottom-left background\", \"visibility\": \"partially_visible\", \"occluded_by_id\": null, \"intrinsic_parts\": [], \"associated_items\": [], \"attributes\": {\"colors\": [\"silver\", \"black\"], \"materials\": [\"metal\", \"plastic\"], \"pose_or_state\": \"set up\", \"size_cue\": null, \"expression\": null, \"markings\": [], \"clothing\": [], \"condition\": null, \"other\": []}, \"text_on_object\": []}], \"interactions\": [{\"object_ids\": [1, 2], \"kind\": \"playing\", \"direction\": {\"from_object_id\": 1, \"to_object_id\": 2, \"is_directional\": true}, \"note\": null}, {\"object_ids\": [3, 4], \"kind\": \"playing\", \"direction\": {\"from_object_id\": 3, \"to_object_id\": 4, \"is_directional\": true}, \"note\": null}, {\"object_ids\": [1, 3], \"kind\": \"standing_next_to\", \"direction\": {\"from_object_id\": null, \"to_object_id\": null, \"is_directional\": false}, \"note\": \"The two musicians are standing next to each other on stage.\"}], \"global_text\": [{\"text\": \"SUMMER\", \"location\": \"on the background banner\", \"legibility\": \"partial\"}, {\"text\": \"Autism Speaks\", \"location\": \"on the background banner\", \"legibility\": \"partial\"}, {\"text\": \"Music F\", \"location\": \"on the background banner\", \"legibility\": \"partial\"}], \"uncertain_or_ambiguous_items\": []}"
+}

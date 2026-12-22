@@ -1,0 +1,18 @@
+model: qwen
+server_url: http://localhost:8000/v1
+
+system_prompt_filename: prompt.txt
+# Schema (if any) is auto-discovered from schema.json next to prompt.txt
+
+detail_mode: high   # "auto" | "low" | "high"
+temperature: 0.0      # Must be 0.0 when thinking mode is disabled
+enable_thinking: false  # Must be false for json_schema structured output
+# Cap on completion tokens. Normal annotations take ~3k-10k; degenerate ones that
+# repeat the same objects run to 30k-50k and are dropped by filter_predictions.py
+# anyway. A response cut off here is a permanent failure (not retried). Keep it
+# equal to filter_predictions.py's --max-tokens (default 15000).
+max_tokens: 15000
+
+# Default output root: results go to <output_dir>/<input name> unless --out-dir is
+# given. Relative paths resolve against the directory you run from.
+output_dir: results

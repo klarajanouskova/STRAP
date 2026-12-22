@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "strap-dataset"
+version = "0.1.0"
+description = "Load the STRAP dataset and turn its records into region/text training pairs"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+# strap.schema and strap.regions are pure standard library; these two are only
+# for downloading from the Hub (strap.load).
+dependencies = [
+    # >= 4.0: the parquet schema uses the `List` feature type, which older
+    # releases cannot deserialise at all — 3.6 fails on the first row with
+    # "Feature type 'List' not found", streaming or not.
+    "datasets>=4.0",
+    # >= 0.34: the `hf` command (and `hf auth login`, used in the README and the
+    # access-error hint) first ships in 0.34.0; older releases only have
+    # `huggingface-cli login`.
+    "huggingface_hub>=0.34",
+]
+
+[project.optional-dependencies]
+# examples/torch_dataset.py needs torch and numpy; strap.crop_object and the
+# image examples need pillow. Downloading the images themselves (img2dataset) is
+# a separate job, see "Getting the images" in the README.
+examples = ["torch>=2.0", "numpy", "pillow"]
+test = ["pytest"]
+
+[tool.setuptools]
+packages = ["strap"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

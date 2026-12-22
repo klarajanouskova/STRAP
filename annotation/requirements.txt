@@ -1,0 +1,6 @@
+# Client-side deps (Python >= 3.10). The server build (server/install.sh)
+# manages its own venv (huggingface_hub only).
+openai>=1.0
+httpx
+omegaconf
+pyarrow  # convert_to_parquet.py only
